@@ -1,6 +1,6 @@
 # 🗳️ WebVoteHub - Online Voting System
 
-![WebVoteHub Banner](C:/Users/blue0/.gemini/antigravity/brain/f8937641-1c8b-4929-9deb-1fad1098ed50/online_voting_system_banner_1776179854140.png)
+
 
 ## 🌟 Overview
 
