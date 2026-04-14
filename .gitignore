@@ -1,0 +1,17 @@
+# Maven
+backend/target/
+backend/startup_log.txt
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/

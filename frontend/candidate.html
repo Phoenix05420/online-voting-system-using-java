@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebVoteHub | Meet The Candidates</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">WebVote<span>Hub</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="candidate.html" class="active">Candidates</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 40vh; height: auto;">
+        <div class="hero-content fade-in-up">
+            <h1 style="font-size: 3rem;">Official Candidates</h1>
+            <p>Explore the vision and mission of each candidate. Informed voters make better choices.</p>
+        </div>
+    </section>
+
+    <main class="container" style="margin-top: -3rem; background: white; padding-bottom: 5rem;">
+        <div id="candidateList" class="grid">
+            <!-- Dynamic Content -->
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+                <p style="color: var(--text-muted);">Loading candidates...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.9rem;">
+        &copy; 2026 WebVoteHub. All rights reserved.
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

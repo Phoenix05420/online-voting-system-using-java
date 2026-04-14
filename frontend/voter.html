@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebVoteHub | Cast Your Vote</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .voter-header {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 8%;
+            text-align: center;
+        }
+        .voter-nav {
+            background: white;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-error   { background: #fee2e2; color: #991b1b; }
+        
+        .vote-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .voter-info {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="voter-nav">
+        <div class="logo">WebVote<span>Hub</span></div>
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <div id="voterNameDisplay" class="voter-info">Voter Dashboard</div>
+            <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <header class="voter-header">
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Make Your Choice Count</h1>
+        <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Select your preferred candidate below. Remember, once cast, your vote is permanent and secured on our platform.</p>
+        <div id="electionStatus" class="status-badge badge-success" style="margin-top: 2rem; display: inline-block;">🟢 Voting is Open</div>
+    </header>
+
+    <main class="container" style="max-width: 1200px; margin-top: -3rem; background: white; padding-bottom: 5rem;">
+        <div class="section-header">
+            <h2>Official Candidates</h2>
+            <p>Review the candidates and their positions before casting your vote.</p>
+        </div>
+
+        <div id="voteCandidateList" class="vote-card-grid">
+            <!-- Dynamic Content -->
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+                <p style="color: var(--text-muted);">Loading candidates...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fullName = localStorage.getItem('full_name');
+            if (fullName) {
+                document.getElementById('voterNameDisplay').textContent = `👋 Welcome, ${fullName}`;
+            }
+        });
+    </script>
+</body>
+</html>

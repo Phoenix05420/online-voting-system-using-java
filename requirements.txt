@@ -1,0 +1,16 @@
+System Prerequisites for Online Voting System (OVS)
+
+1. Java Platform
+- Java SE Development Kit (JDK) 25.0.2
+- Path must be accessible (C:\Java\jdk-25.0.2 configured via start.bat)
+
+2. Build Tools
+- Maven (Integrated via Maven Wrapper - runs automatically via mvnw.cmd)
+
+3. Database / Local Server
+- XAMPP Control Panel
+- MySQL (running via XAMPP for database.sql implementation)
+
+4. Containerization (Optional but supported)
+- Docker
+- Docker Compose (for running docker-compose.yml)

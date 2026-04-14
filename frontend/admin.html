@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebVoteHub | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        
+        .sidebar .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar .nav-link {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .main-content {
+            padding: 3rem 5%;
+            background: #f8fafc;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-error   { background: #fee2e2; color: #991b1b; }
+
+        @media (max-width: 992px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="color: white">WebVote<span>Hub</span></div>
+            <ul class="nav-links">
+                <li class="nav-link active">Dashboard</li>
+                <li class="nav-link" onclick="scrollToId('candidate-section')">Candidates</li>
+                <li class="nav-link" onclick="scrollToId('results-section')">Election Results</li>
+                <li class="nav-link" onclick="scrollToId('settings-section')">Settings</li>
+            </ul>
+            <div style="margin-top: auto;">
+                <button class="btn btn-outline" style="width: 100%; border-color: rgba(255,255,255,0.2); color: white;" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <div>
+                    <h1 style="font-size: 2rem;">Admin Dashboard</h1>
+                    <p style="color: var(--text-muted);">Manage your election in real-time.</p>
+                </div>
+                <div id="electionStatus" class="status-badge badge-warning">Loading status...</div>
+            </header>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Voters</h3>
+                    <div class="value" id="totalVoters">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Candidates</h3>
+                    <div class="value" id="totalCandidates">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Votes Cast</h3>
+                    <div class="value" id="totalVotes">0</div>
+                </div>
+            </div>
+
+            <!-- Main Sections -->
+            <div class="container" id="candidate-section" style="margin: 0 0 3rem 0; width: 100%; max-width: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2>Candidate Management</h2>
+                    <button class="btn btn-primary" onclick="showAddCandidateModal()">+ Add New Candidate</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead style="text-align: left; background: #f1f5f9;">
+                            <tr>
+                                <th style="padding: 1rem;">ID</th>
+                                <th style="padding: 1rem;">Full Name</th>
+                                <th style="padding: 1rem;">Position</th>
+                                <th style="padding: 1rem;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="container" id="results-section" style="margin: 0 0 3rem 0; width: 100%; max-width: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2>Election Results</h2>
+                    <button class="btn btn-outline" id="viewResultsBtn">Refresh Analytics</button>
+                </div>
+                <div id="resultsSection" style="display: none;">
+                    <div class="chart-container">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container" id="settings-section" style="margin: 0; width: 100%; max-width: none;">
+                <h2>Election Settings</h2>
+                <form id="settingsForm" style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <div class="form-group">
+                        <label>Election Start Time</label>
+                        <input type="datetime-local" id="startTime" name="startTime">
+                    </div>
+                    <div class="form-group">
+                        <label>Election End Time</label>
+                        <input type="datetime-local" id="endTime" name="endTime">
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn btn-primary">Update Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals (Simple inline implementation) -->
+    <div id="addCandidateModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="container" style="max-width: 500px; margin: 0;">
+            <h3>Add Candidate</h3>
+            <form id="addCandidateForm" style="margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="candName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Position</label>
+                    <input type="text" id="candPosition" name="position" required>
+                </div>
+                <div class="form-group">
+                    <label>Campaign Meta (Optional)</label>
+                    <input type="text" name="description">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Create</button>
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="hideAddCandidateModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function showAddCandidateModal() { document.getElementById('addCandidateModal').style.display = 'flex'; }
+        function hideAddCandidateModal() { document.getElementById('addCandidateModal').style.display = 'none'; }
+        function scrollToId(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        // Overwrite standard main.js candidate management to auto-load table
+        document.addEventListener('DOMContentLoaded', () => { setTimeout(() => {
+            if (window.loadCandidatesAdmin) loadCandidatesAdmin();
+        }, 500)});
+    </script>
+</body>
+</html>

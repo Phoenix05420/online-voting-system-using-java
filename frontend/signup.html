@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebVoteHub | Create Account</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .signup-wrapper {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .signup-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: var(--shadow-xl);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">WebVote<span>Hub</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html" class="active">Sign Up</a>
+        </nav>
+    </header>
+
+    <div class="signup-wrapper">
+        <div class="signup-card">
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">Join the Community</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Create your secure voting account</p>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Choose Voter ID</label>
+                    <input type="text" name="voterId" placeholder="Create a unique Voter ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Secure Password</label>
+                    <input type="password" name="password" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Sign Up Now
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Inline validation for matching passwords before submit
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            const pwd = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            if (pwd !== confirm) {
+                e.preventDefault();
+                showToast('Passwords do not match!', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
